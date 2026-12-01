@@ -337,3 +337,91 @@ model CareerMatch {
 
   @@index([createdAt])
 }
+
+// ═══════════════════════════════════════════
+// 小红书内容引擎（批量生成 + 评分制）
+// ═══════════════════════════════════════════
+
+/// 一次批量生成任务（人设 × 角度矩阵）
+model EngineRun {
+  id String @id @default(cuid())
+
+  // —— 输入配置 ——
+  topic             String // 主题
+  audienceKey       String? // 精细受众画像 key
+  personaKeys       String? // JSON: 选中的人设 keys（空 = 自动挑选）
+  candidateCount    Int     @default(6) // 候选稿数量 6/9/12
+  useTrends         Boolean @default(true) // 是否实时抓热点
+  scenario          String? // 阅读场景：late-night / weekend / policy-day ...
+  extraInstructions String? // 额外要求
+
+  // —— 热点上下文 ——
+  trendContext String? // 抓到的热点摘要（注入生成）
+  trendSources String? // JSON: 引用 URL
+
+  // —— 状态 ——
+  status       String  @default("PROCESSING") // PROCESSING | GENERATING | SCORING | DONE | FAILED
+  statusDetail String? // 进度细节，如 "已生成 6/9"
+  errorMessage String?
+  tokensUsed   Int?
+
+  candidates EngineCandidate[]
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// 单个候选稿（带评分）
+model EngineCandidate {
+  id    String    @id @default(cuid())
+  runId String
+  run   EngineRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  // —— 生成参数 ——
+  personaKey String // 用的哪个人设
+  angle      String // 切入角度（焦虑/干货/案例...）
+  model      String // deepseek-chat / gpt-5-nano
+
+  // —— 内容 ——
+  title         String
+  titleVariants String? // JSON: 备选标题
+  content       String
+  hashtags      String? // JSON: string[]
+
+  // —— 评分 ——
+  totalScore     Float? // 加权总分 0-100
+  scoreBreakdown String? // JSON: {hook, authenticity, topicality, value, engagement, accuracy}
+  judgeVerdict   String? // 一句话评语
+  judgeNotes     String? // JSON: 改进建议
+  rank           Int? // 本轮排名（1 最好）
+
+  // —— v2：确定性质检 + 精修 ——
+  lintScore  Float? // 质检器真人感分 0-100
+  lintIssues String? // JSON: 质检发现的问题
+  isRefined  Boolean @default(false) // 是否为精修版
+
+  // —— 配图方案（Top 3 才有）——
+  imageBrief String? // JSON: {coverType, overlayTitle, palette, layout, innerShots, notes}
+
+  createdAt DateTime @default(now())
+
+  @@index([runId])
+  @@index([totalScore])
+}
+
+/// 热点池（每次抓取的热点缓存，复用减少 search 费用）
+model TrendTopic {
+  id        String   @id @default(cuid())
+  title     String
+  summary   String
+  category  String? // 政策/费用/案例/争议...
+  heat      Int      @default(50) // 0-100 热度估计
+  sources   String? // JSON: urls
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime // 72 小时过期
+
+  @@index([expiresAt])
+  @@index([heat])
+}

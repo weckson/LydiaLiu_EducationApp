@@ -1,0 +1,14 @@
+{
+  "appId": "com.lydia.study",
+  "appName": "Lydia's Study",
+  "webDir": "www",
+  "server": {
+    "url": "http://52.64.107.186",
+    "cleartext": true,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#FDF8F5"
+  }
+}

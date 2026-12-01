@@ -5,6 +5,9 @@
 :root {
   --background: #fdf8f5;
   --foreground: #3d2e2e;
+  /* 字体变量（字体文件由 @fontsource-variable 自托管） */
+  --font-playfair: "Playfair Display Variable";
+  --font-inter: "Inter Variable";
 }
 
 html,
