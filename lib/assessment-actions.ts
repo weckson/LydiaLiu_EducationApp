@@ -1,11 +1,10 @@
-"use server";
 
 // 移民方案智能评估器 - Server Actions
 //
 // 负责表单提交、触发 runAssessment、保存结果、删除
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import { prisma } from "./db";
 import { runAssessment } from "./assessment/path-recommender";
 import type {

@@ -44,11 +44,10 @@ export interface LLMProvider {
 let _provider: LLMProvider | null = null;
 
 export async function getProvider(): Promise<LLMProvider> {
+  // 手机版：每次按当前设置创建（用户可能刚在设置页改了 key / 模型）
   if (_provider) return _provider;
-  // 动态导入避免构建时需要 OPENAI_API_KEY
   const { createOpenAIProvider } = await import("./openai");
-  _provider = createOpenAIProvider();
-  return _provider;
+  return createOpenAIProvider();
 }
 
 // 测试时可以用这个替换

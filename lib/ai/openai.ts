@@ -1,6 +1,8 @@
 // OpenAI 的 LLMProvider 实现
 
+import { env } from "@/lib/settings";
 import OpenAI from "openai";
+import { aiFetch } from "@/lib/ai/native-fetch";
 import type {
   ChatMessage,
   ChatOptions,
@@ -8,24 +10,24 @@ import type {
   LLMProvider,
 } from "./provider";
 
-function requireEnv(name: string): string {
-  const v = process.env[name];
+function requireEnv(name: "OPENAI_API_KEY"): string {
+  const v = env(name);
   if (!v) {
-    throw new Error(
-      `环境变量 ${name} 未设置。请在 .env 文件中配置。参考 .env.example`
-    );
+    throw new Error("还没有填写 OpenAI API Key。请到「设置」页面填写后再试。");
   }
   return v;
 }
 
 export function createOpenAIProvider(): LLMProvider {
   const apiKey = requireEnv("OPENAI_API_KEY");
-  const chatModel = process.env.OPENAI_CHAT_MODEL || "gpt-4o-mini";
+  const chatModel = env("OPENAI_CHAT_MODEL") || "gpt-5-nano";
   const embeddingModel =
-    process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small";
-  const baseURL = process.env.OPENAI_BASE_URL; // 可选，支持国内代理
+    env("OPENAI_EMBEDDING_MODEL") || "text-embedding-3-small";
+  const baseURL = env("OPENAI_BASE_URL"); // 可选，支持国内代理
 
   const client = new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
     apiKey,
     baseURL: baseURL || undefined,
   });

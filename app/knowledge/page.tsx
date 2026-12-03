@@ -1,16 +1,14 @@
+"use client";
+
+import { Suspense, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function KnowledgeListPage({
-  searchParams,
-}: {
-  searchParams: { q?: string; category?: string };
-}) {
-  const q = searchParams.q?.trim() ?? "";
-  const category = searchParams.category?.trim() ?? "";
-
+async function loadKnowledge(q: string, category: string) {
   const where: any = {};
   if (q) {
     where.OR = [
@@ -29,7 +27,7 @@ export default async function KnowledgeListPage({
       where,
       orderBy: { updatedAt: "desc" },
       include: { tags: true },
-      take: 100,
+      take: 2000,
     }),
     prisma.knowledgeEntry
       .groupBy({
@@ -42,6 +40,40 @@ export default async function KnowledgeListPage({
           .sort((a, b) => b._count._all - a._count._all)
       ),
   ]);
+  return { entries, categories };
+}
+
+export default function KnowledgeListPage() {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <KnowledgeList />
+    </Suspense>
+  );
+}
+
+function KnowledgeList() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const q = searchParams.get("q")?.trim() ?? "";
+  const category = searchParams.get("category")?.trim() ?? "";
+
+  const { data, error } = useDbQuery(() => loadKnowledge(q, category), [q, category]);
+
+  // 搜索：在 App 内跳转（静态导出没有服务器处理 GET 表单）
+  const onSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const params = new URLSearchParams();
+    const nq = String(fd.get("q") ?? "").trim();
+    if (nq) params.set("q", nq);
+    if (category) params.set("category", category);
+    const qs = params.toString();
+    router.push(qs ? `/knowledge?${qs}` : "/knowledge");
+  };
+
+  if (error) return <PageError error={error} backHref="/" />;
+  if (!data) return <PageLoading />;
+  const { entries, categories } = data;
 
   return (
     <div className="space-y-8">
@@ -61,7 +93,7 @@ export default async function KnowledgeListPage({
       </div>
 
       {/* 搜索框 */}
-      <form method="get" className="flex gap-3">
+      <form onSubmit={onSearch} className="flex gap-3">
         <div className="relative flex-1">
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400">
             ✦
@@ -69,12 +101,12 @@ export default async function KnowledgeListPage({
           <input
             type="text"
             name="q"
+            key={q}
             defaultValue={q}
             placeholder="搜索标题、正文、标签..."
             className="input-elegant pl-10"
           />
         </div>
-        {category && <input type="hidden" name="category" value={category} />}
         <button type="submit" className="btn-primary whitespace-nowrap">
           搜索
         </button>
@@ -150,7 +182,7 @@ export default async function KnowledgeListPage({
           {entries.map((e) => (
             <li key={e.id}>
               <Link
-                href={`/knowledge/${e.id}`}
+                href={detailHref("knowledge", e.id)}
                 className="elegant-card elegant-card-hover block p-5 group"
               >
                 <div className="flex items-start justify-between gap-4">

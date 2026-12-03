@@ -1,0 +1,12 @@
+{
+  "appId": "com.lydia.study",
+  "appName": "Lydia's Study",
+  "webDir": "out",
+  "android": {
+    "path": "mobile/android",
+    "backgroundColor": "#FDF8F5"
+  },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true }
+  }
+}

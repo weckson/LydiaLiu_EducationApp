@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { MobileNav } from "@/components/MobileNav";
+import { AppBoot } from "@/components/AppBoot";
 // 字体自托管（npm 包打进构建产物）：
 // 不再用 next/font/google —— 它在构建时联网拉字体，且 Next 14.2 解析不了
 // Google Fonts 新返回的无扩展名 URL，会直接让 build 失败。
@@ -37,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body className="min-h-screen font-sans">
+        <AppBoot />
         <header
           className="sticky top-0 z-20 backdrop-blur-xl bg-white/60 border-b border-brand-100/60"
           style={{ paddingTop: "env(safe-area-inset-top)" }}
@@ -65,6 +67,7 @@ export default function RootLayout({
               <NavLink href="/engine">引擎</NavLink>
               <NavLink href="/todo">待办</NavLink>
               <NavLink href="/fun">小工具</NavLink>
+              <NavLink href="/settings">设置</NavLink>
               <NavLink href="/chat" highlight>
                 AI 问答
               </NavLink>

@@ -1,14 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import { addDish, deleteDish } from "@/lib/fun-actions";
 import { DishPicker } from "@/components/DishPicker";
 
-export const dynamic = "force-dynamic";
-
-export default async function DishesPage() {
-  const dishes = await prisma.dish.findMany({
+async function loadDishes() {
+  return prisma.dish.findMany({
     orderBy: [{ type: "asc" }, { name: "asc" }],
   });
+}
+
+export default function DishesPage() {
+  const { data: dishes, error } = useDbQuery(loadDishes);
+  if (error) return <PageError error={error} backHref="/fun" />;
+  if (!dishes) return <PageLoading />;
 
   const meatCount = dishes.filter((d) => d.type === "MEAT").length;
   const veggieCount = dishes.filter((d) => d.type === "VEGGIE").length;

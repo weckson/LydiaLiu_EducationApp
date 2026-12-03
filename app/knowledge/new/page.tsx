@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { createEntry } from "@/lib/actions";
 import { EntryForm } from "@/components/EntryForm";

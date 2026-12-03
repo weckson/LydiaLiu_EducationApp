@@ -13,7 +13,7 @@
 **1. 在本地（Windows PowerShell）**
 
 ```powershell
-cd D:\LydiaLiu_EducationApp
+cd D:\PixelAgent\apps\LydiaStudy
 git init
 git add .
 git commit -m "initial commit"
@@ -61,7 +61,7 @@ cp LydiaLiu_EducationApp.old/prisma/dev.db LydiaLiu_EducationApp/prisma/
 
 **1. 本地改好代码后**
 ```powershell
-cd D:\LydiaLiu_EducationApp
+cd D:\PixelAgent\apps\LydiaStudy
 git add .
 git commit -m "update: 美化界面"
 git push
@@ -84,7 +84,7 @@ bash deploy/update.sh
 **1. 打包发送**（每次更新运行这个）
 
 ```powershell
-cd D:\LydiaLiu_EducationApp
+cd D:\PixelAgent\apps\LydiaStudy
 
 # 用 scp 传源码（排除 node_modules 和 dev.db）
 # 假设你的 SSH key 是 D:\lightsail-key.pem
@@ -101,7 +101,7 @@ scp -i D:\lightsail-key.pem -r `
 ```bash
 rsync -avz --exclude='node_modules' --exclude='.next' --exclude='prisma/dev.db*' \
   -e "ssh -i /path/to/lightsail-key.pem" \
-  /d/LydiaLiu_EducationApp/ \
+  /d/PixelAgent/apps/LydiaStudy/ \
   ubuntu@52.64.107.186:~/LydiaLiu_EducationApp/
 ```
 

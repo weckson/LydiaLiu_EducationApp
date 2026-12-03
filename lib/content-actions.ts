@@ -1,8 +1,9 @@
-"use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { env } from "@/lib/settings";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import OpenAI from "openai";
+import { aiFetch } from "@/lib/ai/native-fetch";
 import { prisma } from "./db";
 import { getProvider } from "./ai/provider";
 import { retrieve } from "./ai/rag";
@@ -116,15 +117,17 @@ async function searchTrendingPosts(
   topic: string,
   platform: Platform
 ): Promise<{ content: string; sources: string[] }> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = env("OPENAI_API_KEY");
   if (!apiKey) throw new Error("OPENAI_API_KEY 未设置");
 
   const client = new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
     apiKey,
-    baseURL: process.env.OPENAI_BASE_URL || undefined,
+    baseURL: env("OPENAI_BASE_URL") || undefined,
   });
 
-  const model = process.env.OPENAI_SEARCH_MODEL || "gpt-4o-mini-search-preview";
+  const model = env("OPENAI_SEARCH_MODEL") || "gpt-4o-mini-search-preview";
 
   const platformSearchTerm = {
     XIAOHONGSHU: "小红书 + 帖子",

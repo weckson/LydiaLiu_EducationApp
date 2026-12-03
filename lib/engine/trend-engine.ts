@@ -5,7 +5,9 @@
 // 2. 抓取结果存入 TrendTopic 热点池（72 小时有效），同一时间窗口内复用
 // 3. 生成时把热点摘要注入 prompt，让内容自带"刚刚发生"的新鲜感
 
+import { env } from "@/lib/settings";
 import OpenAI from "openai";
+import { aiFetch } from "@/lib/ai/native-fetch";
 import { prisma } from "../db";
 
 const TREND_TTL_HOURS = 72;
@@ -157,14 +159,16 @@ async function fetchTopicalTrend(
 async function searchWeb(
   query: string
 ): Promise<{ content: string; sources: string[] }> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = env("OPENAI_API_KEY");
   if (!apiKey) throw new Error("OPENAI_API_KEY 未设置");
 
   const client = new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
     apiKey,
-    baseURL: process.env.OPENAI_BASE_URL || undefined,
+    baseURL: env("OPENAI_BASE_URL") || undefined,
   });
-  const model = process.env.OPENAI_SEARCH_MODEL || "gpt-4o-mini-search-preview";
+  const model = env("OPENAI_SEARCH_MODEL") || "gpt-4o-mini-search-preview";
 
   const response = await client.chat.completions.create({
     model,

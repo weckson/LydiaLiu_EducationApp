@@ -1,0 +1,2450 @@
+{
+ "KnowledgeEntry": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "contentMd",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "category",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "visibility",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "PRIVATE"
+   },
+   {
+    "name": "sourceUrl",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tags",
+    "kind": "object",
+    "type": "Tag",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "EntryTags",
+    "relationFromFields": [],
+    "relationToFields": []
+   },
+   {
+    "name": "embedding",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "embeddingModel",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "embeddingUpdatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   },
+   {
+    "name": "citations",
+    "kind": "object",
+    "type": "ChatMessageCitation",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageCitationToKnowledgeEntry",
+    "relationFromFields": [],
+    "relationToFields": []
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "Tag": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "name",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": true,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "color",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "entries",
+    "kind": "object",
+    "type": "KnowledgeEntry",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "EntryTags",
+    "relationFromFields": [],
+    "relationToFields": []
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ChatSession": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "新对话"
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   },
+   {
+    "name": "messages",
+    "kind": "object",
+    "type": "ChatMessage",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageToChatSession",
+    "relationFromFields": [],
+    "relationToFields": []
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ChatMessage": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "sessionId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "session",
+    "kind": "object",
+    "type": "ChatSession",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageToChatSession",
+    "relationFromFields": [
+     "sessionId"
+    ],
+    "relationToFields": [
+     "id"
+    ],
+    "relationOnDelete": "Cascade"
+   },
+   {
+    "name": "role",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "content",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tokensUsed",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "citations",
+    "kind": "object",
+    "type": "ChatMessageCitation",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageToChatMessageCitation",
+    "relationFromFields": [],
+    "relationToFields": []
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ChatMessageCitation": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "messageId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "entryId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "rank",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "score",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "message",
+    "kind": "object",
+    "type": "ChatMessage",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageToChatMessageCitation",
+    "relationFromFields": [
+     "messageId"
+    ],
+    "relationToFields": [
+     "id"
+    ],
+    "relationOnDelete": "Cascade"
+   },
+   {
+    "name": "entry",
+    "kind": "object",
+    "type": "KnowledgeEntry",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "ChatMessageCitationToKnowledgeEntry",
+    "relationFromFields": [
+     "entryId"
+    ],
+    "relationToFields": [
+     "id"
+    ],
+    "relationOnDelete": "Cascade"
+   }
+  ],
+  "uniqueIndexes": [
+   {
+    "name": null,
+    "fields": [
+     "messageId",
+     "entryId"
+    ]
+   }
+  ]
+ },
+ "Todo": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "content",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "done",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "priority",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "NORMAL"
+   },
+   {
+    "name": "note",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "dueDate",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "SnackRanking": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "category",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "rank",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "name",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "nameEn",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "emoji",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "description",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "priceRange",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": [
+   {
+    "name": null,
+    "fields": [
+     "category",
+     "rank"
+    ]
+   }
+  ]
+ },
+ "Restaurant": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "name",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "cuisine",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "suburb",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "priceLevel",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": 2
+   },
+   {
+    "name": "note",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "emoji",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "Dish": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "name",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "nameEn",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "type",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "difficulty",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "EASY"
+   },
+   {
+    "name": "note",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "emoji",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "Assessment": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "clientName",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "clientEmail",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "clientPhone",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "age",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "nationality",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "maritalStatus",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "partnerEligible",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "partnerSkillLevel",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "highestDegree",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "fieldOfStudy",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "degreeCountry",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "graduationYear",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "gpa",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "australianStudy",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "regionalStudy",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "workExperience",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishTest",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishOverall",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishListening",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishReading",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishWriting",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishSpeaking",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "englishTestDate",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "hasNAATI",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "hasProfessionalYear",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "targetState",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "willingRegional",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": true
+   },
+   {
+    "name": "budgetTier",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "urgency",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "calculatedPoints189",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "calculatedPoints190",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "calculatedPoints491",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "pointsBreakdown",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "recommendedOccupations",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "pathA",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "pathB",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "pathC",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "stateComparison",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "recentPolicyUpdates",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "citedKnowledgeIds",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tokensUsed",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "consultantNotes",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "dataFreshness",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "status",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "DRAFT"
+   },
+   {
+    "name": "errorMessage",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "PolicyCache": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "cacheKey",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": true,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "query",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "content",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "fetchedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "expiresAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ChecklistTemplate": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "visaType",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": true,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "visaName",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "items",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ClientChecklist": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "clientName",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "visaType",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "visaName",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "items",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "assessmentId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "ContentPost": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "platform",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "topic",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "content",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "hashtags",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "emotion",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "audience",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "titleVariants",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "referenceSources",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "sourceEntryId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tokensUsed",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "CareerMatch": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "clientName",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "highestDegree",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "fieldOfStudy",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "degreeCountry",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "graduationYear",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "workExperience",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "certifications",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "australianStudy",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "notes",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "status",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "PROCESSING"
+   },
+   {
+    "name": "matchedOccupations",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "unmatchedReason",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "summary",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tokensUsed",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "errorMessage",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "EngineRun": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "topic",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "audienceKey",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "personaKeys",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "candidateCount",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": 6
+   },
+   {
+    "name": "useTrends",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": true
+   },
+   {
+    "name": "scenario",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "extraInstructions",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "trendContext",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "trendSources",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "status",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": "PROCESSING"
+   },
+   {
+    "name": "statusDetail",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "errorMessage",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "tokensUsed",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "candidates",
+    "kind": "object",
+    "type": "EngineCandidate",
+    "isList": true,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "EngineCandidateToEngineRun",
+    "relationFromFields": [],
+    "relationToFields": []
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "updatedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": true
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "EngineCandidate": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "runId",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "run",
+    "kind": "object",
+    "type": "EngineRun",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "relationName": "EngineCandidateToEngineRun",
+    "relationFromFields": [
+     "runId"
+    ],
+    "relationToFields": [
+     "id"
+    ],
+    "relationOnDelete": "Cascade"
+   },
+   {
+    "name": "personaKey",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "angle",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "model",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "titleVariants",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "content",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "hashtags",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "totalScore",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "scoreBreakdown",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "judgeVerdict",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "judgeNotes",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "rank",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "lintScore",
+    "kind": "scalar",
+    "type": "Float",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "lintIssues",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "isRefined",
+    "kind": "scalar",
+    "type": "Boolean",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": false
+   },
+   {
+    "name": "imageBrief",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": []
+ },
+ "TrendTopic": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "summary",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "category",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "heat",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": 50
+   },
+   {
+    "name": "sources",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "fetchedAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   },
+   {
+    "name": "expiresAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   }
+  ],
+  "uniqueIndexes": []
+ }
+}

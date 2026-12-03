@@ -1,14 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import { addRestaurant, deleteRestaurant } from "@/lib/fun-actions";
 import { RestaurantPicker } from "@/components/RestaurantPicker";
 
-export const dynamic = "force-dynamic";
-
-export default async function RestaurantsPage() {
-  const restaurants = await prisma.restaurant.findMany({
+async function loadRestaurants() {
+  return prisma.restaurant.findMany({
     orderBy: { createdAt: "desc" },
   });
+}
+
+export default function RestaurantsPage() {
+  const { data: restaurants, error } = useDbQuery(loadRestaurants);
+  if (error) return <PageError error={error} backHref="/fun" />;
+  if (!restaurants) return <PageLoading />;
 
   return (
     <div className="space-y-10">

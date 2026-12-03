@@ -1,4 +1,8 @@
+"use client";
+
 import { prisma } from "@/lib/db";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import {
   createTodo,
   toggleTodo,
@@ -7,9 +11,7 @@ import {
   updatePriority,
 } from "@/lib/todo-actions";
 
-export const dynamic = "force-dynamic";
-
-export default async function TodoPage() {
+async function loadTodos() {
   const [active, done] = await Promise.all([
     prisma.todo.findMany({
       where: { done: false },
@@ -21,6 +23,14 @@ export default async function TodoPage() {
       take: 20,
     }),
   ]);
+  return { active, done };
+}
+
+export default function TodoPage() {
+  const { data, error } = useDbQuery(loadTodos);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { active, done } = data;
 
   return (
     <div className="space-y-8">

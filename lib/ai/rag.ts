@@ -81,7 +81,7 @@ export async function retrieve(
     );
     if (totalCount > 0) {
       console.warn(
-        `[RAG] 知识库有 ${totalCount} 条内容，但都没有 embedding。请在服务器上运行: npm run db:embed`
+        `[RAG] 知识库有 ${totalCount} 条内容，但都没有 embedding。请到 设置 → 补齐缺失的向量`
       );
     }
     return [];
@@ -121,7 +121,7 @@ function buildSystemPrompt(retrieved: Retrieved[]): string {
 
 ⚠️ 系统提示：当前知识库中没有找到与用户问题语义相近的条目。可能原因：
 - 问题确实超出当前知识库范围
-- 或服务器的 embedding 向量未生成（请在服务器运行 npm run db:embed）
+- 或知识库向量未生成（请到「设置 → 补齐缺失的向量」）
 
 请按以下原则回答：
 1. 先诚实告知"知识库里没找到相关条目"

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { createAssessment } from "@/lib/assessment-actions";
 import { AssessmentForm } from "@/components/AssessmentForm";

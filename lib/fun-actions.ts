@@ -1,8 +1,7 @@
-"use server";
 
 // 小工具（餐厅 / 菜品 / 零食）Server Actions
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath } from "@/lib/shims/next-cache";
 import { prisma } from "./db";
 
 // ════════════════════════════════════════

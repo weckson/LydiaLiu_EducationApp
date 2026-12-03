@@ -1,22 +1,32 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { createSession } from "@/lib/chat-actions";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function ChatListPage() {
-  const sessions = await prisma.chatSession.findMany({
-    orderBy: { updatedAt: "desc" },
-    include: {
-      _count: { select: { messages: true } },
-    },
-    take: 50,
-  });
-
-  const [totalEntries, embeddedCount] = await Promise.all([
+async function loadChatList() {
+  const [sessions, totalEntries, embeddedCount] = await Promise.all([
+    prisma.chatSession.findMany({
+      orderBy: { updatedAt: "desc" },
+      include: {
+        _count: { select: { messages: true } },
+      },
+      take: 50,
+    }),
     prisma.knowledgeEntry.count(),
     prisma.knowledgeEntry.count({ where: { embedding: { not: null } } }),
   ]);
+  return { sessions, totalEntries, embeddedCount };
+}
+
+export default function ChatListPage() {
+  const { data, error } = useDbQuery(loadChatList);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { sessions, totalEntries, embeddedCount } = data;
 
   return (
     <div className="space-y-8">
@@ -47,11 +57,11 @@ export default async function ChatListPage() {
                 还有 {totalEntries - embeddedCount} 条知识未生成向量
               </p>
               <p className="text-ink-600">
-                在 PowerShell/SSH 中运行{" "}
-                <code className="bg-white px-2 py-0.5 rounded text-brand-700 text-xs border border-brand-100">
-                  npm run db:embed
-                </code>{" "}
-                可以为所有遗漏的条目批量生成向量。未生成向量的条目不会出现在检索结果中。
+                到{" "}
+                <Link href="/settings" className="text-brand-700 underline">
+                  设置 → 补齐缺失的向量
+                </Link>{" "}
+                一键生成。未生成向量的条目不会出现在检索结果中。
               </p>
             </div>
           </div>
@@ -124,7 +134,7 @@ export default async function ChatListPage() {
             {sessions.map((s) => (
               <li key={s.id}>
                 <Link
-                  href={`/chat/${s.id}`}
+                  href={detailHref("chat", s.id)}
                   className="elegant-card elegant-card-hover block p-5 group"
                 >
                   <div className="flex items-start justify-between gap-4">

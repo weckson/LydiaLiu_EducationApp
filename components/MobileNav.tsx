@@ -21,6 +21,7 @@ const MORE = [
   { href: "/todo", label: "待办", icon: "📝" },
   { href: "/fun", label: "小工具", icon: "🎮" },
   { href: "/knowledge/upload", label: "文件导入", icon: "📄" },
+  { href: "/settings", label: "设置", icon: "⚙️" },
 ];
 
 export function MobileNav() {

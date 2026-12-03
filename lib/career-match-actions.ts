@@ -1,7 +1,6 @@
-"use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import { prisma } from "./db";
 import { runCareerMatch } from "./career-match/matcher";
 import type { CareerMatchInput, WorkExperienceEntry } from "./career-match/types";

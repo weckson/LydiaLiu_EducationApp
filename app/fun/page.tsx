@@ -1,14 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function FunLandingPage() {
+async function loadCounts() {
   const [snackCount, restaurantCount, dishCount] = await Promise.all([
     prisma.snackRanking.count(),
     prisma.restaurant.count(),
     prisma.dish.count(),
   ]);
+  return { snackCount, restaurantCount, dishCount };
+}
+
+export default function FunLandingPage() {
+  const { data, error } = useDbQuery(loadCounts);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { snackCount, restaurantCount, dishCount } = data;
 
   const tools: Array<{
     href: string;

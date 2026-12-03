@@ -12,7 +12,9 @@
 //   OPENAI_API_KEY     - 已有
 //   OPENAI_CHAT_MODEL  - 已有
 
+import { env } from "@/lib/settings";
 import OpenAI from "openai";
+import { aiFetch } from "@/lib/ai/native-fetch";
 
 export type EngineModelRole = "creator" | "refiner" | "judge" | "director";
 
@@ -27,26 +29,30 @@ export type EngineChatResult = {
 // ════════════════════════════════════════════
 
 function getDeepSeekClient(): { client: OpenAI; model: string } | null {
-  const apiKey = process.env.DEEPSEEK_API_KEY;
+  const apiKey = env("DEEPSEEK_API_KEY");
   if (!apiKey) return null;
   return {
     client: new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
       apiKey,
-      baseURL: process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com",
+      baseURL: env("DEEPSEEK_BASE_URL") || "https://api.deepseek.com",
     }),
-    model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
+    model: env("DEEPSEEK_MODEL") || "deepseek-chat",
   };
 }
 
 function getOpenAIClient(): { client: OpenAI; model: string } {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = env("OPENAI_API_KEY");
   if (!apiKey) throw new Error("OPENAI_API_KEY 未设置");
   return {
     client: new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
       apiKey,
-      baseURL: process.env.OPENAI_BASE_URL || undefined,
+      baseURL: env("OPENAI_BASE_URL") || undefined,
     }),
-    model: process.env.OPENAI_CHAT_MODEL || "gpt-5-nano",
+    model: env("OPENAI_CHAT_MODEL") || "gpt-5-nano",
   };
 }
 
@@ -55,12 +61,12 @@ function getOpenAIClient(): { client: OpenAI; model: string } {
 // 12 稿全并发会触发 429 限流，这里限制同时在途请求数
 // ════════════════════════════════════════════
 
-const MAX_IN_FLIGHT = Number(process.env.ENGINE_MAX_CONCURRENCY || 4);
+const maxInFlight = () => Number(env("ENGINE_MAX_CONCURRENCY") || 4);
 let inFlight = 0;
 const waiters: Array<() => void> = [];
 
 async function acquire(): Promise<void> {
-  if (inFlight < MAX_IN_FLIGHT) {
+  if (inFlight < maxInFlight()) {
     inFlight++;
     return;
   }

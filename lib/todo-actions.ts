@@ -1,8 +1,7 @@
-"use server";
 
 // Todo 待办 Server Actions
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath } from "@/lib/shims/next-cache";
 import { prisma } from "./db";
 
 export async function createTodo(formData: FormData) {

@@ -1,13 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { createEngineRun } from "@/lib/engine-actions";
 import { EngineRunForm } from "@/components/EngineRunForm";
-import { failStaleRuns } from "@/lib/engine/pipeline";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function EnginePage() {
-  await failStaleRuns();
+async function loadEngine() {
   const [runs, trendCount] = await Promise.all([
     prisma.engineRun.findMany({
       orderBy: { createdAt: "desc" },
@@ -16,6 +17,14 @@ export default async function EnginePage() {
     }),
     prisma.trendTopic.count({ where: { expiresAt: { gt: new Date() } } }),
   ]);
+  return { runs, trendCount };
+}
+
+export default function EnginePage() {
+  const { data, error } = useDbQuery(loadEngine);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { runs, trendCount } = data;
 
   return (
     <div className="space-y-8">
@@ -63,7 +72,7 @@ export default async function EnginePage() {
               return (
                 <li key={r.id}>
                   <Link
-                    href={`/engine/${r.id}`}
+                    href={detailHref("engine", r.id)}
                     className="elegant-card elegant-card-hover block p-4 group"
                   >
                     <div className="flex items-center justify-between gap-3">

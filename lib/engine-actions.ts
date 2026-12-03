@@ -1,4 +1,3 @@
-"use server";
 
 // 内容引擎 - Server Actions
 //
@@ -6,8 +5,8 @@
 // createEngineRun 创建记录后【异步触发】流水线（不 await），
 // 立即 redirect 到结果页，结果页 5 秒轮询刷新直到 DONE。
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import { prisma } from "./db";
 import { runPipeline, type PipelineInput } from "./engine/pipeline";
 import type { PersonaKey } from "./engine/personas";

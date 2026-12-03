@@ -3,6 +3,8 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { processUpload, createEntryFromImport } from "@/lib/upload-actions";
+import { detailHref } from "@/lib/nav";
 
 export default function UploadPage() {
   const [uploading, setUploading] = useState(false);
@@ -31,20 +33,16 @@ export default function UploadPage() {
     setResult(null);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
-      if (!res.ok) {
-        const err = await res.json();
-        setError(err.error ?? "上传失败");
-        return;
-      }
-
-      const data = await res.json();
-      setResult(data);
+      const data = await processUpload(file);
+      setResult({
+        extractedText: data.extractedText,
+        suggestedTitle: data.suggestedTitle,
+        suggestedCategory: data.suggestedCategory ?? "",
+        suggestedTags: data.suggestedTags ?? [],
+        filename: data.filename,
+      });
     } catch (e: any) {
-      setError("网络错误：" + (e?.message ?? ""));
+      setError(e?.message ?? "上传失败");
     } finally {
       setUploading(false);
     }
@@ -59,27 +57,17 @@ export default function UploadPage() {
     const tags = tagsRef.current?.value ?? result.suggestedTags.join(", ");
     const content = contentRef.current?.value ?? result.extractedText;
 
-    const formData = new FormData();
-    formData.append("title", title);
-    formData.append("contentMd", content);
-    formData.append("category", category);
-    formData.append("tags", tags);
-    formData.append("visibility", "PRIVATE");
-
-    // 调用现有的 createEntry action（通过 fetch）
     try {
-      const res = await fetch("/api/create-entry", {
-        method: "POST",
-        body: formData,
+      const data = await createEntryFromImport({
+        title,
+        contentMd: content,
+        category,
+        tags,
+        visibility: "PRIVATE",
       });
-      if (res.ok) {
-        const data = await res.json();
-        router.push(`/knowledge/${data.id}`);
-      } else {
-        setError("保存失败");
-      }
-    } catch {
-      setError("保存失败");
+      router.push(detailHref("knowledge", data.id));
+    } catch (e: any) {
+      setError(e?.message ? "保存失败：" + e.message : "保存失败");
     } finally {
       setSaving(false);
     }

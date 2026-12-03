@@ -1,13 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function AssessListPage() {
-  const assessments = await prisma.assessment.findMany({
+async function loadAssessments() {
+  return prisma.assessment.findMany({
     orderBy: { createdAt: "desc" },
     take: 50,
   });
+}
+
+export default function AssessListPage() {
+  const { data: assessments, error } = useDbQuery(loadAssessments);
+  if (error) return <PageError error={error} />;
+  if (!assessments) return <PageLoading />;
 
   return (
     <div className="space-y-8">
@@ -107,7 +116,7 @@ export default async function AssessListPage() {
               return (
                 <li key={a.id}>
                   <Link
-                    href={`/assess/${a.id}`}
+                    href={detailHref("assess", a.id)}
                     className="elegant-card elegant-card-hover block p-5 group"
                   >
                     <div className="flex items-start justify-between gap-4">

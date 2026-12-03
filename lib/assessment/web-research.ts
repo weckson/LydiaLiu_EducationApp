@@ -5,8 +5,9 @@
 //
 // 不污染现有 LLMProvider 接口——这个文件独立 new 一个 OpenAI 客户端。
 
+import { env } from "@/lib/settings";
 import OpenAI from "openai";
-import crypto from "node:crypto";
+import { aiFetch } from "@/lib/ai/native-fetch";
 import { prisma } from "../db";
 import type {
   AssessmentInput,
@@ -21,17 +22,19 @@ import type {
 // ════════════════════════════════════════════
 
 function getSearchClient(): { client: OpenAI; model: string } {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = env("OPENAI_API_KEY");
   if (!apiKey) {
     throw new Error("OPENAI_API_KEY 未设置");
   }
   const client = new OpenAI({
+    dangerouslyAllowBrowser: true,
+    fetch: aiFetch as any,
     apiKey,
-    baseURL: process.env.OPENAI_BASE_URL || undefined,
+    baseURL: env("OPENAI_BASE_URL") || undefined,
   });
   // 专用搜索模型；失败时会 fallback 到普通模型
   const model =
-    process.env.OPENAI_SEARCH_MODEL || "gpt-4o-mini-search-preview";
+    env("OPENAI_SEARCH_MODEL") || "gpt-4o-mini-search-preview";
   return { client, model };
 }
 
@@ -42,7 +45,14 @@ function getSearchClient(): { client: OpenAI; model: string } {
 const CACHE_TTL_HOURS = 24;
 
 function hashQuery(query: string): string {
-  return crypto.createHash("sha256").update(query).digest("hex").slice(0, 32);
+  // 手机版：用 FNV-1a 双路哈希代替 node:crypto（只做缓存键，不需要密码学强度）
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < query.length; i++) {
+    const c = query.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = Math.imul(h2 ^ c, 2246822519) >>> 0;
+  }
+  return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0") + query.length.toString(16);
 }
 
 async function getFromCache(query: string): Promise<WebResearchResult | null> {
@@ -157,7 +167,7 @@ Keep the response under 500 words but include all key numbers.`;
       `[web-research] search 模型失败 (${model}): ${err?.message ?? err}`
     );
 
-    const fallbackModel = process.env.OPENAI_CHAT_MODEL || "gpt-5-nano";
+    const fallbackModel = env("OPENAI_CHAT_MODEL") || "gpt-5-nano";
     console.log(`[web-research] fallback → ${fallbackModel}`);
 
     const isReasoning =

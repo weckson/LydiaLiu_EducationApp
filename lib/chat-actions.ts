@@ -1,9 +1,8 @@
-"use server";
 
 // Chat Server Actions —— 会话的创建、提问、删除
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import { prisma } from "./db";
 import { askRag } from "./ai/rag";
 import type { ChatMessage as RagChatMessage } from "./ai/provider";
@@ -59,7 +58,7 @@ export async function sendMessage(sessionId: string, formData: FormData) {
     retrieved = result.retrieved;
     tokens = result.totalTokens;
   } catch (e: any) {
-    answer = `⚠️ 调用 AI 失败：${e?.message ?? e}\n\n请检查 .env 中的 OPENAI_API_KEY 是否正确，以及网络是否能访问 OpenAI。`;
+    answer = `⚠️ 调用 AI 失败：${e?.message ?? e}\n\n请到「设置」页检查 AI 密钥是否正确，以及网络是否能访问 OpenAI。`;
   }
 
   // 4. 保存 AI 回复，同时写入引用关联

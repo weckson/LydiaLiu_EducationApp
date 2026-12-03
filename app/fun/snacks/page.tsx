@@ -1,13 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import { SnackPicker } from "@/components/SnackPicker";
 
-export const dynamic = "force-dynamic";
-
-export default async function SnacksPage() {
-  const snacks = await prisma.snackRanking.findMany({
+async function loadSnacks() {
+  return prisma.snackRanking.findMany({
     orderBy: [{ category: "asc" }, { rank: "asc" }],
   });
+}
+
+export default function SnacksPage() {
+  const { data: snacks, error } = useDbQuery(loadSnacks);
+  if (error) return <PageError error={error} backHref="/fun" />;
+  if (!snacks) return <PageLoading />;
 
   return (
     <div className="space-y-10">

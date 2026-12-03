@@ -1,16 +1,25 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import { generateContent } from "@/lib/content-actions";
 import { ContentForm } from "@/components/ContentForm";
 import { PLATFORM_LABELS, EMOTION_LABELS } from "@/lib/content-prompts";
 
-export const dynamic = "force-dynamic";
-
-export default async function ContentPage() {
-  const posts = await prisma.contentPost.findMany({
+async function loadPosts() {
+  return prisma.contentPost.findMany({
     orderBy: { createdAt: "desc" },
     take: 20,
   });
+}
+
+export default function ContentPage() {
+  const { data: posts, error } = useDbQuery(loadPosts);
+  if (error) return <PageError error={error} />;
+  if (!posts) return <PageLoading />;
 
   return (
     <div className="space-y-8">
@@ -57,7 +66,7 @@ export default async function ContentPage() {
               return (
                 <li key={p.id}>
                   <Link
-                    href={`/content/${p.id}`}
+                    href={detailHref("content", p.id)}
                     className="elegant-card elegant-card-hover block p-4 group"
                   >
                     <div className="flex items-start justify-between gap-3">

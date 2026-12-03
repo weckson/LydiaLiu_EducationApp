@@ -1,10 +1,9 @@
-"use server";
 
 // Server Actions —— 顾问端知识库的增删改查
 // Phase 2：保存条目后异步生成 embedding，不阻断保存流程
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "@/lib/shims/next-cache";
+import { redirect } from "@/lib/nav";
 import { prisma } from "./db";
 import { tryEmbedEntry } from "./ai/embeddings";
 

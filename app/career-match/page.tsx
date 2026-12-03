@@ -1,15 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 import { createCareerMatch } from "@/lib/career-match-actions";
 import { CareerMatchForm } from "@/components/CareerMatchForm";
 
-export const dynamic = "force-dynamic";
-
-export default async function CareerMatchPage() {
-  const recentMatches = await prisma.careerMatch.findMany({
+async function loadRecentMatches() {
+  return prisma.careerMatch.findMany({
     orderBy: { createdAt: "desc" },
     take: 10,
   });
+}
+
+export default function CareerMatchPage() {
+  const { data: recentMatches, error } = useDbQuery(loadRecentMatches);
+  if (error) return <PageError error={error} />;
+  if (!recentMatches) return <PageLoading />;
 
   return (
     <div className="space-y-8">
@@ -46,7 +55,7 @@ export default async function CareerMatchPage() {
               return (
                 <li key={m.id}>
                   <Link
-                    href={`/career-match/${m.id}`}
+                    href={detailHref("career-match", m.id)}
                     className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-cream-50 transition group"
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">

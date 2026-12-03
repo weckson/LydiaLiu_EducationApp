@@ -1,16 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
+import { hasOpenAIKey } from "@/lib/settings";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
-  const [
-    entryCount,
-    embeddedCount,
-    sessionCount,
-    todoActiveCount,
-    recent,
-  ] = await Promise.all([
+async function loadHome() {
+  const [entryCount, embeddedCount, sessionCount, todoActiveCount, recent] = await Promise.all([
     prisma.knowledgeEntry.count(),
     prisma.knowledgeEntry.count({ where: { embedding: { not: null } } }),
     prisma.chatSession.count(),
@@ -21,9 +21,33 @@ export default async function HomePage() {
       include: { tags: true },
     }),
   ]);
+  return { entryCount, embeddedCount, sessionCount, todoActiveCount, recent };
+}
+
+export default function HomePage() {
+  const router = useRouter();
+  // App 被系统重新加载时，WebView 只会拿到首页 HTML：按真实地址跳回原页面
+  useEffect(() => {
+    const { pathname, search } = window.location;
+    if (pathname !== "/" && pathname !== "/index.html") router.replace(pathname + search);
+  }, [router]);
+
+  const { data, error } = useDbQuery(loadHome);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { entryCount, embeddedCount, sessionCount, todoActiveCount, recent } = data;
+  const needKey = !hasOpenAIKey();
 
   return (
     <div className="space-y-14">
+      {needKey && (
+        <Link
+          href="/settings"
+          className="block rounded-2xl border border-gold-300 bg-gold-100/60 px-5 py-4 text-sm text-ink-700"
+        >
+          🔑 还没有填写 AI 密钥 —— 点这里去「设置」填写 OpenAI / DeepSeek Key，问答和评估才能用
+        </Link>
+      )}
       {/* ═══ Hero 区 ═══ */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-hero p-10 md:p-14 shadow-soft-lg">
         {/* 装饰性圆斑 */}
@@ -153,7 +177,7 @@ export default async function HomePage() {
             {recent.map((e) => (
               <li key={e.id}>
                 <Link
-                  href={`/knowledge/${e.id}`}
+                  href={detailHref("knowledge", e.id)}
                   className="elegant-card elegant-card-hover block p-5 group"
                 >
                   <div className="flex items-start justify-between gap-4">

@@ -31,7 +31,7 @@
 
 打开 PowerShell，切到项目目录：
 ```powershell
-cd D:\LydiaLiu_EducationApp
+cd D:\PixelAgent\apps\LydiaStudy
 npm install
 ```
 这一步会下载所有需要的库，时间取决于你的网速。
@@ -94,7 +94,7 @@ npm run dev
 
 **每次打开电脑想用 app 时：**
 1. 打开 PowerShell
-2. `cd D:\LydiaLiu_EducationApp`
+2. `cd D:\PixelAgent\apps\LydiaStudy`
 3. `npm run dev`
 4. 浏览器打开 http://localhost:3000
 

@@ -5,6 +5,8 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import { suggestTags } from "@/lib/upload-actions";
+import { detailHref } from "@/lib/nav";
 
 type Entry = {
   id?: string;
@@ -46,19 +48,7 @@ export function EntryForm({
     setAiMessage("");
 
     try {
-      const res = await fetch("/api/suggest-tags", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, content }),
-      });
-
-      if (!res.ok) {
-        const err = await res.json();
-        setAiMessage(err.error ?? "推荐失败");
-        return;
-      }
-
-      const data = await res.json();
+      const data = await suggestTags(title, content);
 
       // 填入推荐的分类和标签
       if (data.category && categoryRef.current) {
@@ -73,7 +63,7 @@ export function EntryForm({
 
       setAiMessage(`✓ 推荐了 ${data.tags?.length ?? 0} 个标签`);
     } catch (e: any) {
-      setAiMessage("网络错误：" + (e?.message ?? ""));
+      setAiMessage(e?.message ?? "推荐失败");
     } finally {
       setAiLoading(false);
     }
@@ -186,7 +176,7 @@ export function EntryForm({
           {submitLabel}
         </button>
         <Link
-          href={entry?.id ? `/knowledge/${entry.id}` : "/knowledge"}
+          href={entry?.id ? detailHref("knowledge", entry.id) : "/knowledge"}
           className="btn-ghost"
         >
           取消

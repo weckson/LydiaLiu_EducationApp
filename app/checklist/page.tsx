@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { createChecklist } from "@/lib/checklist-actions";
+import { detailHref } from "@/lib/nav";
+import { useDbQuery } from "@/lib/use-db-query";
+import { PageError, PageLoading } from "@/components/PageState";
 
-export const dynamic = "force-dynamic";
-
-export default async function ChecklistPage() {
+async function loadChecklists() {
   const [templates, checklists] = await Promise.all([
     prisma.checklistTemplate.findMany({ orderBy: { visaType: "asc" } }),
     prisma.clientChecklist.findMany({
@@ -12,6 +15,14 @@ export default async function ChecklistPage() {
       take: 30,
     }),
   ]);
+  return { templates, checklists };
+}
+
+export default function ChecklistPage() {
+  const { data, error } = useDbQuery(loadChecklists);
+  if (error) return <PageError error={error} />;
+  if (!data) return <PageLoading />;
+  const { templates, checklists } = data;
 
   return (
     <div className="space-y-8">
@@ -71,7 +82,7 @@ export default async function ChecklistPage() {
         </div>
         {templates.length === 0 && (
           <p className="text-xs text-brand-600">
-            ⚠️ 没有清单模板。请在服务器运行 <code>npm run db:seed</code> 导入初始数据。
+            ⚠️ 没有清单模板。可以在「设置 → 导入备份」导入数据。
           </p>
         )}
       </form>
@@ -99,7 +110,7 @@ export default async function ChecklistPage() {
               return (
                 <li key={c.id}>
                   <Link
-                    href={`/checklist/${c.id}`}
+                    href={detailHref("checklist", c.id)}
                     className="elegant-card elegant-card-hover block p-5 group"
                   >
                     <div className="flex items-center justify-between gap-4">
