@@ -7,6 +7,7 @@ export const SETTING_KEYS = [
   "OPENAI_CHAT_MODEL",
   "OPENAI_EMBEDDING_MODEL",
   "OPENAI_SEARCH_MODEL",
+  "OPENAI_VISION_MODEL",
   "DEEPSEEK_API_KEY",
   "DEEPSEEK_BASE_URL",
   "DEEPSEEK_MODEL",
@@ -19,6 +20,7 @@ export const SETTING_DEFAULTS: Partial<Record<SettingKey, string>> = {
   OPENAI_CHAT_MODEL: "gpt-5-nano",
   OPENAI_EMBEDDING_MODEL: "text-embedding-3-small",
   OPENAI_SEARCH_MODEL: "gpt-4o-mini-search-preview",
+  OPENAI_VISION_MODEL: "gpt-4o-mini",
   DEEPSEEK_MODEL: "deepseek-chat",
   ENGINE_MAX_CONCURRENCY: "4",
 };

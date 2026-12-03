@@ -19,6 +19,7 @@ const MORE = [
   { href: "/assess", label: "移民评估", icon: "📊" },
   { href: "/checklist", label: "材料清单", icon: "✅" },
   { href: "/todo", label: "待办", icon: "📝" },
+  { href: "/fun/menu", label: "菜单翻译", icon: "📸" },
   { href: "/fun", label: "小工具", icon: "🎮" },
   { href: "/knowledge/upload", label: "文件导入", icon: "📄" },
   { href: "/settings", label: "设置", icon: "⚙️" },

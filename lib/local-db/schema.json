@@ -879,6 +879,90 @@
   ],
   "uniqueIndexes": []
  },
+ "MenuScan": {
+  "fields": [
+   {
+    "name": "id",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": true,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "cuid",
+     "args": []
+    }
+   },
+   {
+    "name": "title",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "imageCount",
+    "kind": "scalar",
+    "type": "Int",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": 0
+   },
+   {
+    "name": "prefs",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "result",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "thumbnail",
+    "kind": "scalar",
+    "type": "String",
+    "isList": false,
+    "isRequired": false,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false
+   },
+   {
+    "name": "createdAt",
+    "kind": "scalar",
+    "type": "DateTime",
+    "isList": false,
+    "isRequired": true,
+    "isId": false,
+    "isUnique": false,
+    "isUpdatedAt": false,
+    "default": {
+     "name": "now",
+     "args": []
+    }
+   }
+  ],
+  "uniqueIndexes": []
+ },
  "Assessment": {
   "fields": [
    {

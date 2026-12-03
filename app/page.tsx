@@ -130,7 +130,14 @@ export default function HomePage() {
       {/* 快捷小工具入口 */}
       <section>
         <SectionHeader title="小工具" subtitle="Atelier" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <QuickLink
+            href="/fun/menu"
+            emoji="📸"
+            label="菜单翻译"
+            sub="Menu"
+            wide
+          />
           <QuickLink
             href="/todo"
             emoji="📝"
@@ -274,16 +281,18 @@ function QuickLink({
   emoji,
   label,
   sub,
+  wide = false,
 }: {
   href: string;
   emoji: string;
   label: string;
   sub: string;
+  wide?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="elegant-card elegant-card-hover p-5 text-center group"
+      className={`elegant-card elegant-card-hover p-5 text-center group ${wide ? "col-span-2 md:col-span-1" : ""}`}
     >
       <div className="text-3xl mb-2 group-hover:scale-110 transition-transform inline-block">
         {emoji}

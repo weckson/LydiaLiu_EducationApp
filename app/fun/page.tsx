@@ -30,6 +30,14 @@ export default function FunLandingPage() {
     accent: string;
   }> = [
     {
+      href: "/fun/menu",
+      label: "菜单翻译",
+      sub: "Menu Helper",
+      desc: "拍下菜单：整份翻译 + 按口味推荐点什么 + 点菜英文",
+      emoji: "📸",
+      accent: "from-gold-200 to-brand-200",
+    },
+    {
       href: "/fun/snacks",
       label: "零食抽奖",
       sub: "Snack Lottery",
@@ -129,7 +137,7 @@ export default function FunLandingPage() {
                       条数据
                     </>
                   ) : (
-                    <span className="text-brand-600">4 款游戏</span>
+                    <span className="text-brand-600">{t.href === "/fun/games" ? "4 款游戏" : "AI 识图"}</span>
                   )}
                 </span>
                 <span className="text-brand-600 group-hover:translate-x-1 transition-transform">

@@ -22,6 +22,7 @@ const KEY_FIELDS: FieldSpec[] = [
 const MODEL_FIELDS: FieldSpec[] = [
   { key: "OPENAI_CHAT_MODEL", label: "OpenAI 对话模型" },
   { key: "OPENAI_SEARCH_MODEL", label: "联网搜索模型", hint: "抓政策 / 热点用" },
+  { key: "OPENAI_VISION_MODEL", label: "看图模型", hint: "菜单翻译识图用" },
   { key: "OPENAI_EMBEDDING_MODEL", label: "向量模型", hint: "改了要重新生成全部向量" },
   { key: "DEEPSEEK_MODEL", label: "DeepSeek 模型" },
   { key: "OPENAI_BASE_URL", label: "OpenAI 代理地址（可选）", hint: "一般留空" },

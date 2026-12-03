@@ -161,6 +161,20 @@ model Dish {
 }
 
 // ═══════════════════════════════════════════
+// 菜单翻译 + 点菜推荐
+// ═══════════════════════════════════════════
+
+model MenuScan {
+  id         String   @id @default(cuid())
+  title      String // 餐厅名或菜系，AI 识别
+  imageCount Int      @default(0)
+  prefs      String // 当时的偏好 JSON
+  result     String // AI 结果 JSON（翻译 + 推荐 + 点菜英文）
+  thumbnail  String? // 第一张菜单的小缩略图 dataURL
+  createdAt  DateTime @default(now())
+}
+
+// ═══════════════════════════════════════════
 // 移民方案智能评估器
 // ═══════════════════════════════════════════
 
